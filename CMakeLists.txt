@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(INFERENCE_DEMO)
 
-add_library(inference src/matrix.cpp)
+add_library(inference src/matrix.cpp src/matmul_neon.cpp)
 target_include_directories(inference PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(inference PUBLIC cxx_std_20)
 
@@ -14,6 +14,7 @@ add_test(NAME smoke COMMAND inference_demo)
 
 add_executable(matrix_tests tests/matrix_tests.cpp)
 target_link_libraries(matrix_tests PRIVATE inference)
+target_include_directories(matrix_tests PRIVATE src)
 add_test(NAME matrix COMMAND matrix_tests)
 
 add_executable(matrix_copy_assignment_tests tests/matrix_copy_assignment_tests.cpp)
@@ -41,6 +42,7 @@ if(INFERENCE_BUILD_BENCHMARKS)
   FetchContent_MakeAvailable(googlebenchmark)
 
   add_executable(matmul_bench benchmarks/matmul_bench.cpp)
+  target_include_directories(matmul_bench PRIVATE src)
   target_link_libraries(
     matmul_bench
     PRIVATE inference benchmark::benchmark_main

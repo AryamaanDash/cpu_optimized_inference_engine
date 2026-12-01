@@ -1,0 +1,39 @@
+-- The C compiler identification is AppleClang 21.0.0.21000099
+-- The CXX compiler identification is AppleClang 21.0.0.21000099
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step9-sanitize
+[ 11%] Building CXX object CMakeFiles/inference_demo.dir/src/main.cpp.o
+[ 22%] Building CXX object CMakeFiles/inference.dir/src/matrix.cpp.o
+[ 33%] Building CXX object CMakeFiles/inference.dir/src/matmul_neon.cpp.o
+[ 44%] Linking CXX executable inference_demo
+[ 44%] Built target inference_demo
+[ 55%] Linking CXX static library libinference.a
+[ 55%] Built target inference
+[ 66%] Building CXX object CMakeFiles/matrix_tests.dir/tests/matrix_tests.cpp.o
+[ 77%] Building CXX object CMakeFiles/matrix_copy_assignment_tests.dir/tests/matrix_copy_assignment_tests.cpp.o
+[ 88%] Linking CXX executable matrix_copy_assignment_tests
+[ 88%] Built target matrix_copy_assignment_tests
+[100%] Linking CXX executable matrix_tests
+[100%] Built target matrix_tests
+Test project /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step9-sanitize
+    Start 1: smoke
+1/3 Test #1: smoke ............................   Passed    1.62 sec
+    Start 2: matrix
+2/3 Test #2: matrix ...........................   Passed  190.95 sec
+    Start 3: matrix_copy_assignment
+3/3 Test #3: matrix_copy_assignment ...........   Passed    0.47 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) = 193.06 sec

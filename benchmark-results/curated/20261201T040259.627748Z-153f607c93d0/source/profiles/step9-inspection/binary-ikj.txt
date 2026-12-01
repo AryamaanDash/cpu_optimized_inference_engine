@@ -1,0 +1,177 @@
+build/step9-release/matmul_bench:
+(__TEXT,__text) section
+__ZN9inference10matmul_ikjERKNS_6MatrixES2_:
+1000045ec:	fa 67 bb a9	stp	x26, x25, [sp, #-0x50]!
+1000045f0:	f8 5f 01 a9	stp	x24, x23, [sp, #0x10]
+1000045f4:	f6 57 02 a9	stp	x22, x21, [sp, #0x20]
+1000045f8:	f4 4f 03 a9	stp	x20, x19, [sp, #0x30]
+1000045fc:	fd 7b 04 a9	stp	x29, x30, [sp, #0x40]
+100004600:	fd 03 01 91	add	x29, sp, #0x40
+100004604:	f3 03 08 aa	mov	x19, x8
+100004608:	08 04 40 f9	ldr	x8, [x0, #0x8]
+10000460c:	29 00 40 f9	ldr	x9, [x1]
+100004610:	1f 01 09 eb	cmp	x8, x9
+100004614:	21 11 00 54	b.ne	0x100004838
+100004618:	f4 03 01 aa	mov	x20, x1
+10000461c:	f5 03 00 aa	mov	x21, x0
+100004620:	01 00 40 f9	ldr	x1, [x0]
+100004624:	82 06 40 f9	ldr	x2, [x20, #0x8]
+100004628:	e0 03 13 aa	mov	x0, x19
+10000462c:	f7 fd ff 97	bl	__ZN9inference6MatrixC2Emm
+100004630:	a8 02 40 f9	ldr	x8, [x21]
+100004634:	68 0c 00 b4	cbz	x8, 0x1000047c0
+100004638:	a9 06 40 f9	ldr	x9, [x21, #0x8]
+10000463c:	e9 0b 00 b4	cbz	x9, 0x1000047b8
+100004640:	0a 00 80 d2	mov	x10, #0x0
+100004644:	0b 00 80 d2	mov	x11, #0x0
+100004648:	0c 02 80 52	mov	w12, #0x10
+10000464c:	05 00 00 14	b	0x100004660
+100004650:	6b 05 00 91	add	x11, x11, #0x1
+100004654:	4a 11 00 91	add	x10, x10, #0x4
+100004658:	7f 01 08 eb	cmp	x11, x8
+10000465c:	20 0b 00 54	b.eq	0x1000047c0
+100004660:	8d 06 40 f9	ldr	x13, [x20, #0x8]
+100004664:	2d 0a 00 b4	cbz	x13, 0x1000047a8
+100004668:	0e 00 80 d2	mov	x14, #0x0
+10000466c:	0f 00 80 d2	mov	x15, #0x0
+100004670:	70 f5 7e d3	lsl	x16, x11, #2
+100004674:	31 7d 0b 9b	mul	x17, x9, x11
+100004678:	a0 0a 40 f9	ldr	x0, [x21, #0x10]
+10000467c:	11 08 11 8b	add	x17, x0, x17, lsl #2
+100004680:	80 02 40 f9	ldr	x0, [x20]
+100004684:	a1 05 00 d1	sub	x1, x13, #0x1
+100004688:	a2 f5 7e d3	lsl	x2, x13, #2
+10000468c:	03 04 80 52	mov	w3, #0x20
+100004690:	ff 01 00 eb	cmp	x15, x0
+100004694:	42 0c 00 54	b.hs	0x10000481c
+100004698:	64 02 40 f9	ldr	x4, [x19]
+10000469c:	7f 01 04 eb	cmp	x11, x4
+1000046a0:	c2 09 00 54	b.hs	0x1000047d8
+1000046a4:	20 7a 6f bc	ldr	s0, [x17, x15, lsl #2]
+1000046a8:	86 0a 40 f9	ldr	x6, [x20, #0x10]
+1000046ac:	64 96 40 a9	ldp	x4, x5, [x19, #0x8]
+1000046b0:	3f 00 04 eb	cmp	x1, x4
+1000046b4:	27 30 84 9a	csel	x7, x1, x4, lo
+1000046b8:	ff 3c 00 f1	cmp	x7, #0xf
+1000046bc:	a9 04 00 54	b.ls	0x100004750
+1000046c0:	56 7c 0f 9b	mul	x22, x2, x15
+1000046c4:	b7 7d 0f 9b	mul	x23, x13, x15
+1000046c8:	d7 08 17 8b	add	x23, x6, x23, lsl #2
+1000046cc:	98 7c 0b 9b	mul	x24, x4, x11
+1000046d0:	b8 08 18 8b	add	x24, x5, x24, lsl #2
+1000046d4:	19 16 04 9b	madd	x25, x16, x4, x5
+1000046d8:	fa f4 7e d3	lsl	x26, x7, #2
+1000046dc:	39 03 1a 8b	add	x25, x25, x26
+1000046e0:	39 13 00 91	add	x25, x25, #0x4
+1000046e4:	d6 00 16 8b	add	x22, x6, x22
+1000046e8:	d6 02 1a 8b	add	x22, x22, x26
+1000046ec:	d6 12 00 91	add	x22, x22, #0x4
+1000046f0:	1f 03 16 eb	cmp	x24, x22
+1000046f4:	e2 32 59 fa	ccmp	x23, x25, #0x2, lo
+1000046f8:	c3 02 00 54	b.lo	0x100004750
+1000046fc:	e7 04 00 91	add	x7, x7, #0x1
+100004700:	f6 0c 40 f2	ands	x22, x7, #0xf
+100004704:	96 01 96 9a	csel	x22, x12, x22, eq
+100004708:	e7 00 16 cb	sub	x7, x7, x22
+10000470c:	d6 00 03 8b	add	x22, x6, x3
+100004710:	57 15 04 9b	madd	x23, x10, x4, x5
+100004714:	f7 82 00 91	add	x23, x23, #0x20
+100004718:	f8 03 07 aa	mov	x24, x7
+10000471c:	c1 0a 7f ad	ldp	q1, q2, [x22, #-0x20]
+100004720:	c3 12 c2 ac	ldp	q3, q4, [x22], #0x40
+100004724:	e5 1a 7f ad	ldp	q5, q6, [x23, #-0x20]
+100004728:	e7 42 40 ad	ldp	q7, q16, [x23]
+10000472c:	25 10 80 4f	fmla.4s	v5, v1, v0[0]
+100004730:	46 10 80 4f	fmla.4s	v6, v2, v0[0]
+100004734:	67 10 80 4f	fmla.4s	v7, v3, v0[0]
+100004738:	90 10 80 4f	fmla.4s	v16, v4, v0[0]
+10000473c:	e5 1a 3f ad	stp	q5, q6, [x23, #-0x20]
+100004740:	e7 42 82 ac	stp	q7, q16, [x23], #0x40
+100004744:	18 43 00 f1	subs	x24, x24, #0x10
+100004748:	a1 fe ff 54	b.ne	0x10000471c
+10000474c:	02 00 00 14	b	0x100004754
+100004750:	07 00 80 d2	mov	x7, #0x0
+100004754:	96 00 07 cb	sub	x22, x4, x7
+100004758:	b7 01 07 cb	sub	x23, x13, x7
+10000475c:	e7 f4 7e d3	lsl	x7, x7, #2
+100004760:	d8 01 07 8b	add	x24, x14, x7
+100004764:	c6 00 18 8b	add	x6, x6, x24
+100004768:	44 1d 04 9b	madd	x4, x10, x4, x7
+10000476c:	a4 00 04 8b	add	x4, x5, x4
+100004770:	56 03 00 b4	cbz	x22, 0x1000047d8
+100004774:	c1 44 40 bc	ldr	s1, [x6], #0x4
+100004778:	82 00 40 bd	ldr	s2, [x4]
+10000477c:	01 08 01 1f	fmadd	s1, s0, s1, s2
+100004780:	81 44 00 bc	str	s1, [x4], #0x4
+100004784:	d6 06 00 d1	sub	x22, x22, #0x1
+100004788:	f7 06 00 f1	subs	x23, x23, #0x1
+10000478c:	21 ff ff 54	b.ne	0x100004770
+100004790:	ef 05 00 91	add	x15, x15, #0x1
+100004794:	63 00 02 8b	add	x3, x3, x2
+100004798:	ce 01 02 8b	add	x14, x14, x2
+10000479c:	ff 01 09 eb	cmp	x15, x9
+1000047a0:	81 f7 ff 54	b.ne	0x100004690
+1000047a4:	ab ff ff 17	b	0x100004650
+1000047a8:	ed 03 09 aa	mov	x13, x9
+1000047ac:	ad 05 00 f1	subs	x13, x13, #0x1
+1000047b0:	e1 ff ff 54	b.ne	0x1000047ac
+1000047b4:	a7 ff ff 17	b	0x100004650
+1000047b8:	08 05 00 f1	subs	x8, x8, #0x1
+1000047bc:	e1 ff ff 54	b.ne	0x1000047b8
+1000047c0:	fd 7b 44 a9	ldp	x29, x30, [sp, #0x40]
+1000047c4:	f4 4f 43 a9	ldp	x20, x19, [sp, #0x30]
+1000047c8:	f6 57 42 a9	ldp	x22, x21, [sp, #0x20]
+1000047cc:	f8 5f 41 a9	ldp	x24, x23, [sp, #0x10]
+1000047d0:	fa 67 c5 a8	ldp	x26, x25, [sp], #0x50
+1000047d4:	c0 03 5f d6	ret
+1000047d8:	00 02 80 52	mov	w0, #0x10
+1000047dc:	06 ac 00 94	bl	0x10002f7f4 ; symbol stub for: ___cxa_allocate_exception
+1000047e0:	f5 03 00 aa	mov	x21, x0
+1000047e4:	61 01 00 d0	adrp	x1, 46 ; 0x100032000
+1000047e8:	21 04 39 91	add	x1, x1, #0xe41 ; literal pool for: "Given input is out of range"
+1000047ec:	3c ab 00 94	bl	0x10002f4dc ; symbol stub for: __ZNSt11logic_errorC2EPKc
+1000047f0:	a8 01 00 90	adrp	x8, 52 ; 0x100038000
+1000047f4:	08 79 41 f9	ldr	x8, [x8, #0x2f0] ; literal pool symbol address: __ZTVSt12out_of_range
+1000047f8:	08 41 00 91	add	x8, x8, #0x10
+1000047fc:	a8 02 00 f9	str	x8, [x21]
+100004800:	a1 01 00 90	adrp	x1, 52 ; 0x100038000
+100004804:	21 74 42 f9	ldr	x1, [x1, #0x4e8] ; literal pool symbol address: __ZTISt12out_of_range
+100004808:	a2 01 00 90	adrp	x2, 52 ; 0x100038000
+10000480c:	42 18 40 f9	ldr	x2, [x2, #0x30] ; literal pool symbol address: __ZNSt12out_of_rangeD1Ev
+100004810:	e0 03 15 aa	mov	x0, x21
+100004814:	13 ac 00 94	bl	0x10002f860 ; symbol stub for: ___cxa_throw
+100004818:	20 00 20 d4	brk	#0x1
+10000481c:	00 02 80 52	mov	w0, #0x10
+100004820:	f5 ab 00 94	bl	0x10002f7f4 ; symbol stub for: ___cxa_allocate_exception
+100004824:	f5 03 00 aa	mov	x21, x0
+100004828:	61 01 00 d0	adrp	x1, 46 ; 0x100032000
+10000482c:	21 04 39 91	add	x1, x1, #0xe41 ; literal pool for: "Given input is out of range"
+100004830:	2b ab 00 94	bl	0x10002f4dc ; symbol stub for: __ZNSt11logic_errorC2EPKc
+100004834:	ef ff ff 17	b	0x1000047f0
+100004838:	00 02 80 52	mov	w0, #0x10
+10000483c:	ee ab 00 94	bl	0x10002f7f4 ; symbol stub for: ___cxa_allocate_exception
+100004840:	f3 03 00 aa	mov	x19, x0
+100004844:	61 01 00 d0	adrp	x1, 46 ; 0x100032000
+100004848:	21 74 39 91	add	x1, x1, #0xe5d ; literal pool for: "Columns of first matrix must match rows of second matrix"
+10000484c:	5f ff ff 97	bl	__ZNSt16invalid_argumentC1B9nqe210106EPKc
+100004850:	e0 03 13 aa	mov	x0, x19
+100004854:	05 aa 00 94	bl	__ZN9inference16matmul_referenceERKNS_6MatrixES2_.cold.1
+100004858:	f4 03 00 aa	mov	x20, x0
+10000485c:	e0 03 13 aa	mov	x0, x19
+100004860:	f1 ab 00 94	bl	0x10002f824 ; symbol stub for: ___cxa_free_exception
+100004864:	e0 03 14 aa	mov	x0, x20
+100004868:	0e ab 00 94	bl	0x10002f4a0 ; symbol stub for: __Unwind_Resume
+10000486c:	01 00 00 14	b	0x100004870
+100004870:	f4 03 00 aa	mov	x20, x0
+100004874:	e0 03 15 aa	mov	x0, x21
+100004878:	eb ab 00 94	bl	0x10002f824 ; symbol stub for: ___cxa_free_exception
+10000487c:	02 00 00 14	b	0x100004884
+100004880:	f4 03 00 aa	mov	x20, x0
+100004884:	60 0a 40 f9	ldr	x0, [x19, #0x10]
+100004888:	60 00 00 b5	cbnz	x0, 0x100004894
+10000488c:	e0 03 14 aa	mov	x0, x20
+100004890:	04 ab 00 94	bl	0x10002f4a0 ; symbol stub for: __Unwind_Resume
+100004894:	60 0e 00 f9	str	x0, [x19, #0x18]
+100004898:	ce ab 00 94	bl	0x10002f7d0 ; symbol stub for: __ZdlPv
+10000489c:	e0 03 14 aa	mov	x0, x20
+1000048a0:	00 ab 00 94	bl	0x10002f4a0 ; symbol stub for: __Unwind_Resume

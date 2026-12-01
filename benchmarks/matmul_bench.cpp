@@ -1,4 +1,5 @@
 #include "inference/matrix.hpp"
+#include "matmul_kernels.hpp"
 
 #include <benchmark/benchmark.h>
 #include <cstddef>
@@ -72,6 +73,20 @@ static void MatmulShapes(benchmark::internal::Benchmark* benchmark) {
 
 BENCHMARK(BM_MatmulReferenceAllocationIncluded)->Apply(MatmulShapes);
 BENCHMARK(BM_MatmulIkjAllocationIncluded)->Apply(MatmulShapes);
+
+static void BM_MatmulIkjContiguousAllocationIncluded(benchmark::State& state) {
+  MatmulAllocationIncluded<inference::detail::matmul_ikj_contiguous>(state);
+}
+
+BENCHMARK(BM_MatmulIkjContiguousAllocationIncluded)->Apply(MatmulShapes);
+
+#if defined(__aarch64__) && defined(__ARM_NEON)
+static void BM_MatmulNeonAllocationIncluded(benchmark::State& state) {
+  MatmulAllocationIncluded<inference::matmul_neon>(state);
+}
+
+BENCHMARK(BM_MatmulNeonAllocationIncluded)->Apply(MatmulShapes);
+#endif
 
 // Wrappers select configuration outside the kernel without indirect dispatch.
 template <std::size_t BM, std::size_t BK, std::size_t BN>

@@ -40,6 +40,10 @@ Matrix matmul_reference(const Matrix& a, const Matrix& b);
 
 Matrix matmul_ikj(const Matrix& a, const Matrix& b);
 
+// Register-blocked FP32 multiplication on AArch64 with NEON enabled.
+// Uses a portable implementation on other targets. Returns a fresh matrix.
+Matrix matmul_neon(const Matrix& a, const Matrix& b);
+
 struct MatmulTiles {
     std::size_t bm;
     std::size_t bk;

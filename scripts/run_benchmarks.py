@@ -24,6 +24,9 @@ TILES = {"blocked_8_32_64": (8, 32, 64), "blocked_16_32_64": (16, 32, 64),
 BLOCKING_IMPLEMENTATIONS = {**IMPLEMENTATIONS, **{
     key: f"BM_MatmulBlocked{bm}x{bk}x{bn}AllocationIncluded"
     for key, (bm, bk, bn) in TILES.items()}}
+SIMD_IMPLEMENTATIONS = {**IMPLEMENTATIONS,
+                        "ikj_contiguous": "BM_MatmulIkjContiguousAllocationIncluded",
+                        "neon": "BM_MatmulNeonAllocationIncluded"}
 SHAPES = ((1, 1, 1), (32, 32, 32), (128, 128, 128), (256, 256, 256),
           (63, 65, 67), (1, 256, 256), (256, 256, 1))
 
@@ -36,8 +39,12 @@ BLOCKING_SHAPES = ((32, 32, 32), (128, 128, 128), (256, 256, 256), (512, 512, 51
                    (63, 65, 67), (129, 257, 131)) + tuple(
                        (32, 256, n) for n in (64, 255, 256, 257, 512, 1024)) + (
                        (1, 1, 1), (1, 256, 256), (256, 256, 1))
+SIMD_SHAPES = ((32, 32, 32), (128, 128, 128), (256, 256, 256), (512, 512, 512),
+               (63, 65, 67), (129, 257, 131), (1, 256, 256), (256, 256, 1)) + tuple(
+                   (32, 256, n) for n in (4, 16, 17, 255))
 SUITES = {"baseline": SHAPES, "memory-access": MEMORY_ACCESS_SHAPES,
-          "blocking": BLOCKING_SHAPES}
+          "blocking": BLOCKING_SHAPES, "simd": SIMD_SHAPES}
+SUITE_IMPLEMENTATIONS = {"blocking": BLOCKING_IMPLEMENTATIONS, "simd": SIMD_IMPLEMENTATIONS}
 
 
 def validate_implementation_manifest(manifest):
@@ -175,7 +182,7 @@ def main():
         parser.error("This metadata collector currently supports macOS")
 
     shapes = SUITES[args.suite]
-    manifest = BLOCKING_IMPLEMENTATIONS if args.suite == "blocking" else IMPLEMENTATIONS
+    manifest = SUITE_IMPLEMENTATIONS.get(args.suite, IMPLEMENTATIONS)
     try:
         implementation_order = ordered_implementations(manifest, args.implementation_order)
     except ValueError as error:

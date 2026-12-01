@@ -1,0 +1,119 @@
+{
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+  "actual_release_compile_commands": [
+    {
+      "directory": "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step9-release",
+      "command": "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matrix.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+      "file": "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+      "output": "CMakeFiles/inference.dir/src/matrix.cpp.o"
+    },
+    {
+      "directory": "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step9-release",
+      "command": "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matmul_neon.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matmul_neon.cpp",
+      "file": "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matmul_neon.cpp",
+      "output": "CMakeFiles/inference.dir/src/matmul_neon.cpp.o"
+    }
+  ],
+  "benchmark_executable_sha256": "f0d09f4d6c78f78dc28b22f2a7fea3e7aff49716c231462fe9c8af36d9c46398",
+  "captures": [
+    "benchmark-results/curated/20261201T040259.627748Z-153f607c93d0",
+    "benchmark-results/curated/20261201T040517.832815Z-153f607c93d0"
+  ],
+  "source_sha256": {
+    "src/matrix.cpp": "63f413b33aab49616f41cee5f66ad6dce6974c136c0def1b25f1ecb3f47189c6",
+    "src/matmul_neon.cpp": "def86a490d3baa41d38404d86b082ad801d569245cd1b1a7b90a4d387b6e2479",
+    "src/matmul_kernels.hpp": "81e5d5ce671d5b9da7fd00631e3825cbd1a58f251fcba94b4f813a5819b9eabd",
+    "include/inference/matrix.hpp": "2c3b783066dff3bb6354747c3a0f434ed17f4adde8c4c7821d8325099717dda2"
+  },
+  "evidence_sha256": {
+    "binary-ikj-contiguous.txt": "f5c19bd3050c90846de6decbfacca5505f42aa2c91de1ef282065e78884de30f",
+    "binary-ikj.txt": "857fd415b71af1c529b6e09da29c2cb152513b490c200bbe09a44aeebc43c5b7",
+    "binary-neon.txt": "c5d8f110f92ec03187a2ea8e711316a3b651da14e8c46d27aa53621212a22d3f",
+    "debug-tests.log": "f15566ca084f7702f7ab03214bb42c3396dc78a5ca5bd0db6ed22f52154a5fd3",
+    "matmul_neon.s": "69dccb7616cfe15e9675dd621759ed79649bbdb392923951b3008646e05309f0",
+    "matmul_neon.txt": "86bd5462958cea00ac24ad7d421f6e0b0eac1ca6218a79f7522049eba5f15b7a",
+    "matrix.s": "a9fbed1577468f8346a5d7008c4f884bed0627c9f7a0d0babb55fff23884037a",
+    "sanitizer-tests.log": "5060fe1800024b604c3354b5360f36980790e3abeeb0c8011235ff5d400bd9b5",
+    "vectorization.txt": "270c4ba80c01027d999987a84febd72f1da4c907e449b853e5926cd92cf8bcae",
+    "x86-tests.log": "bed152232f35a27b09f736a36916884b3f823b05bf1f979497d7dd47085e4341"
+  },
+  "assembly_commands": [
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-Iinclude",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-arch",
+        "arm64",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize",
+        "-S",
+        "src/matrix.cpp",
+        "-o",
+        "profiles/step9-inspection/matrix.s"
+      ],
+      "stderr": "profiles/step9-inspection/vectorization.txt"
+    },
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-Iinclude",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-arch",
+        "arm64",
+        "-Rpass=loop-vectorize",
+        "-Rpass-missed=loop-vectorize",
+        "-Rpass-analysis=loop-vectorize",
+        "-Rpass=slp-vectorizer",
+        "-S",
+        "src/matmul_neon.cpp",
+        "-o",
+        "profiles/step9-inspection/matmul_neon.s"
+      ],
+      "stderr": "profiles/step9-inspection/matmul_neon.txt"
+    }
+  ],
+  "disassembly_commands": [
+    {
+      "argv": [
+        "xcrun",
+        "llvm-objdump",
+        "--macho",
+        "--disassemble",
+        "--dis-symname",
+        "__ZN9inference10matmul_ikjERKNS_6MatrixES2_",
+        "build/step9-release/matmul_bench"
+      ],
+      "stdout": "profiles/step9-inspection/binary-ikj.txt"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "llvm-objdump",
+        "--macho",
+        "--disassemble",
+        "--dis-symname",
+        "__ZN9inference6detail21matmul_ikj_contiguousERKNS_6MatrixES3_",
+        "build/step9-release/matmul_bench"
+      ],
+      "stdout": "profiles/step9-inspection/binary-ikj-contiguous.txt"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "llvm-objdump",
+        "--macho",
+        "--disassemble",
+        "--dis-symname",
+        "__ZN9inference11matmul_neonERKNS_6MatrixES2_",
+        "build/step9-release/matmul_bench"
+      ],
+      "stdout": "profiles/step9-inspection/binary-neon.txt"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 #include "inference/matrix.hpp"
+#include "matmul_kernels.hpp"
 
 #include <algorithm>
 #include <array>
@@ -801,6 +802,31 @@ void blocked_invalid_and_empty() {
     }, "Oversized output accepted");
 }
 
+void neon_tile_and_lane_boundaries() {
+    // Every right-edge remainder around a 16-column tile, including all lane tails.
+    for (std::size_t m : {1, 3, 4, 5, 7, 8, 9}) {
+        for (std::size_t k : {1, 4, 5, 33}) {
+            for (std::size_t n = 1; n <= 33; ++n) {
+                check_oracle_shape(inference::matmul_neon, {m, k, n});
+            }
+        }
+    }
+}
+
+void contiguous_matmul_output_dimensions(Matmul multiply) {
+    const auto largest = std::numeric_limits<std::size_t>::max();
+    const auto result = multiply(Matrix(largest, 0), Matrix(0, 0));
+    check(result.rows() == largest && result.cols() == 0, "Huge empty shape lost");
+    expect_throw<std::length_error>([&] {
+        (void)multiply(Matrix(largest, 0), Matrix(0, 2));
+    }, "Oversized output accepted");
+}
+
+void contiguous_matmul_empty_and_oversized() {
+    contiguous_matmul_output_dimensions(inference::matmul_neon);
+    contiguous_matmul_output_dimensions(inference::detail::matmul_ikj_contiguous);
+}
+
 } // namespace
 
 int main() {
@@ -811,6 +837,8 @@ int main() {
     const Test tests[] = {
         {"blocked tile boundaries", blocked_boundaries},
         {"blocked invalid and empty", blocked_invalid_and_empty},
+        {"NEON tile and lane boundaries", neon_tile_and_lane_boundaries},
+        {"contiguous matmul empty and oversized output", contiguous_matmul_empty_and_oversized},
         {"long-reduction error bound", dot_error_bound_checks},
         {"construction and zero initialization", construction},
         {"row-major storage and const/mutable access", row_major_storage},
@@ -866,6 +894,8 @@ int main() {
     for (const auto& implementation : {
              Implementation{"reference", inference::matmul_reference},
              Implementation{"ikj", inference::matmul_ikj},
+             Implementation{"ikj_contiguous", inference::detail::matmul_ikj_contiguous},
+             Implementation{"neon", inference::matmul_neon},
              Implementation{"blocked_8_32_64", blocked<8, 32, 64>},
              Implementation{"blocked_16_32_64", blocked<16, 32, 64>},
              Implementation{"blocked_16_64_64", blocked<16, 64, 64>}}) {

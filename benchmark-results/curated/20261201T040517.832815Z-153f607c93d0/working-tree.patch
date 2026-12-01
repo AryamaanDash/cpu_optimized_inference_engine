@@ -1,0 +1,179 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8d449f2..e0873f1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
+ 
+ project(INFERENCE_DEMO)
+ 
+-add_library(inference src/matrix.cpp)
++add_library(inference src/matrix.cpp src/matmul_neon.cpp)
+ target_include_directories(inference PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+ target_compile_features(inference PUBLIC cxx_std_20)
+ 
+@@ -14,6 +14,7 @@ add_test(NAME smoke COMMAND inference_demo)
+ 
+ add_executable(matrix_tests tests/matrix_tests.cpp)
+ target_link_libraries(matrix_tests PRIVATE inference)
++target_include_directories(matrix_tests PRIVATE src)
+ add_test(NAME matrix COMMAND matrix_tests)
+ 
+ add_executable(matrix_copy_assignment_tests tests/matrix_copy_assignment_tests.cpp)
+@@ -41,6 +42,7 @@ if(INFERENCE_BUILD_BENCHMARKS)
+   FetchContent_MakeAvailable(googlebenchmark)
+ 
+   add_executable(matmul_bench benchmarks/matmul_bench.cpp)
++  target_include_directories(matmul_bench PRIVATE src)
+   target_link_libraries(
+     matmul_bench
+     PRIVATE inference benchmark::benchmark_main
+diff --git a/benchmarks/matmul_bench.cpp b/benchmarks/matmul_bench.cpp
+index 66f5d69..e27a31b 100644
+--- a/benchmarks/matmul_bench.cpp
++++ b/benchmarks/matmul_bench.cpp
+@@ -1,4 +1,5 @@
+ #include "inference/matrix.hpp"
++#include "matmul_kernels.hpp"
+ 
+ #include <benchmark/benchmark.h>
+ #include <cstddef>
+@@ -73,6 +74,20 @@ static void MatmulShapes(benchmark::internal::Benchmark* benchmark) {
+ BENCHMARK(BM_MatmulReferenceAllocationIncluded)->Apply(MatmulShapes);
+ BENCHMARK(BM_MatmulIkjAllocationIncluded)->Apply(MatmulShapes);
+ 
++static void BM_MatmulIkjContiguousAllocationIncluded(benchmark::State& state) {
++  MatmulAllocationIncluded<inference::detail::matmul_ikj_contiguous>(state);
++}
++
++BENCHMARK(BM_MatmulIkjContiguousAllocationIncluded)->Apply(MatmulShapes);
++
++#if defined(__aarch64__) && defined(__ARM_NEON)
++static void BM_MatmulNeonAllocationIncluded(benchmark::State& state) {
++  MatmulAllocationIncluded<inference::matmul_neon>(state);
++}
++
++BENCHMARK(BM_MatmulNeonAllocationIncluded)->Apply(MatmulShapes);
++#endif
++
+ // Wrappers select configuration outside the kernel without indirect dispatch.
+ template <std::size_t BM, std::size_t BK, std::size_t BN>
+ static inference::Matrix Blocked(const inference::Matrix& a, const inference::Matrix& b) {
+diff --git a/include/inference/matrix.hpp b/include/inference/matrix.hpp
+index 6c5557c..0d576ed 100644
+--- a/include/inference/matrix.hpp
++++ b/include/inference/matrix.hpp
+@@ -40,6 +40,10 @@ Matrix matmul_reference(const Matrix& a, const Matrix& b);
+ 
+ Matrix matmul_ikj(const Matrix& a, const Matrix& b);
+ 
++// Register-blocked FP32 multiplication on AArch64 with NEON enabled.
++// Uses a portable implementation on other targets. Returns a fresh matrix.
++Matrix matmul_neon(const Matrix& a, const Matrix& b);
++
+ struct MatmulTiles {
+     std::size_t bm;
+     std::size_t bk;
+diff --git a/scripts/run_benchmarks.py b/scripts/run_benchmarks.py
+index 879ce9c..85906b2 100644
+--- a/scripts/run_benchmarks.py
++++ b/scripts/run_benchmarks.py
+@@ -24,6 +24,9 @@ TILES = {"blocked_8_32_64": (8, 32, 64), "blocked_16_32_64": (16, 32, 64),
+ BLOCKING_IMPLEMENTATIONS = {**IMPLEMENTATIONS, **{
+     key: f"BM_MatmulBlocked{bm}x{bk}x{bn}AllocationIncluded"
+     for key, (bm, bk, bn) in TILES.items()}}
++SIMD_IMPLEMENTATIONS = {**IMPLEMENTATIONS,
++                        "ikj_contiguous": "BM_MatmulIkjContiguousAllocationIncluded",
++                        "neon": "BM_MatmulNeonAllocationIncluded"}
+ SHAPES = ((1, 1, 1), (32, 32, 32), (128, 128, 128), (256, 256, 256),
+           (63, 65, 67), (1, 256, 256), (256, 256, 1))
+ 
+@@ -36,8 +39,12 @@ BLOCKING_SHAPES = ((32, 32, 32), (128, 128, 128), (256, 256, 256), (512, 512, 51
+                    (63, 65, 67), (129, 257, 131)) + tuple(
+                        (32, 256, n) for n in (64, 255, 256, 257, 512, 1024)) + (
+                        (1, 1, 1), (1, 256, 256), (256, 256, 1))
++SIMD_SHAPES = ((32, 32, 32), (128, 128, 128), (256, 256, 256), (512, 512, 512),
++               (63, 65, 67), (129, 257, 131), (1, 256, 256), (256, 256, 1)) + tuple(
++                   (32, 256, n) for n in (4, 16, 17, 255))
+ SUITES = {"baseline": SHAPES, "memory-access": MEMORY_ACCESS_SHAPES,
+-          "blocking": BLOCKING_SHAPES}
++          "blocking": BLOCKING_SHAPES, "simd": SIMD_SHAPES}
++SUITE_IMPLEMENTATIONS = {"blocking": BLOCKING_IMPLEMENTATIONS, "simd": SIMD_IMPLEMENTATIONS}
+ 
+ 
+ def validate_implementation_manifest(manifest):
+@@ -175,7 +182,7 @@ def main():
+         parser.error("This metadata collector currently supports macOS")
+ 
+     shapes = SUITES[args.suite]
+-    manifest = BLOCKING_IMPLEMENTATIONS if args.suite == "blocking" else IMPLEMENTATIONS
++    manifest = SUITE_IMPLEMENTATIONS.get(args.suite, IMPLEMENTATIONS)
+     try:
+         implementation_order = ordered_implementations(manifest, args.implementation_order)
+     except ValueError as error:
+@@ -329,4 +336,4 @@ def main():
+         print(f"Saved run: {output}", flush=True)
+ 
+ if __name__ == "__main__":
+-    main()
+\ No newline at end of file
++    main()
+diff --git a/tests/matrix_tests.cpp b/tests/matrix_tests.cpp
+index d2c49a1..5fd6619 100644
+--- a/tests/matrix_tests.cpp
++++ b/tests/matrix_tests.cpp
+@@ -1,4 +1,5 @@
+ #include "inference/matrix.hpp"
++#include "matmul_kernels.hpp"
+ 
+ #include <algorithm>
+ #include <array>
+@@ -801,6 +802,31 @@ void blocked_invalid_and_empty() {
+     }, "Oversized output accepted");
+ }
+ 
++void neon_tile_and_lane_boundaries() {
++    // Every right-edge remainder around a 16-column tile, including all lane tails.
++    for (std::size_t m : {1, 3, 4, 5, 7, 8, 9}) {
++        for (std::size_t k : {1, 4, 5, 33}) {
++            for (std::size_t n = 1; n <= 33; ++n) {
++                check_oracle_shape(inference::matmul_neon, {m, k, n});
++            }
++        }
++    }
++}
++
++void contiguous_matmul_output_dimensions(Matmul multiply) {
++    const auto largest = std::numeric_limits<std::size_t>::max();
++    const auto result = multiply(Matrix(largest, 0), Matrix(0, 0));
++    check(result.rows() == largest && result.cols() == 0, "Huge empty shape lost");
++    expect_throw<std::length_error>([&] {
++        (void)multiply(Matrix(largest, 0), Matrix(0, 2));
++    }, "Oversized output accepted");
++}
++
++void contiguous_matmul_empty_and_oversized() {
++    contiguous_matmul_output_dimensions(inference::matmul_neon);
++    contiguous_matmul_output_dimensions(inference::detail::matmul_ikj_contiguous);
++}
++
+ } // namespace
+ 
+ int main() {
+@@ -811,6 +837,8 @@ int main() {
+     const Test tests[] = {
+         {"blocked tile boundaries", blocked_boundaries},
+         {"blocked invalid and empty", blocked_invalid_and_empty},
++        {"NEON tile and lane boundaries", neon_tile_and_lane_boundaries},
++        {"contiguous matmul empty and oversized output", contiguous_matmul_empty_and_oversized},
+         {"long-reduction error bound", dot_error_bound_checks},
+         {"construction and zero initialization", construction},
+         {"row-major storage and const/mutable access", row_major_storage},
+@@ -866,6 +894,8 @@ int main() {
+     for (const auto& implementation : {
+              Implementation{"reference", inference::matmul_reference},
+              Implementation{"ikj", inference::matmul_ikj},
++             Implementation{"ikj_contiguous", inference::detail::matmul_ikj_contiguous},
++             Implementation{"neon", inference::matmul_neon},
+              Implementation{"blocked_8_32_64", blocked<8, 32, 64>},
+              Implementation{"blocked_16_32_64", blocked<16, 32, 64>},
+              Implementation{"blocked_16_64_64", blocked<16, 64, 64>}}) {

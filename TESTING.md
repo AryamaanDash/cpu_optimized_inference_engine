@@ -94,3 +94,17 @@ Use the commands above with `step8` in place of `step7` for Debug/Release/saniti
 builds. The Release benchmark build also runs the Python collector/summarizer
 regressions: multiple candidates, missing candidates, execution orders, saved
 implementation/tile manifests, integrity failures, and historical capture support.
+
+## Step 9 coverage
+
+`matmul_neon` and `ikj_contiguous` run the shared contract tests, 1,536 small
+deterministic oracle cases, and 144 benchmark and long-reduction cases per
+implementation. NEON also runs 3,696 independent oracle cases spanning M of
+1, 3, 4, 5, 7, 8, and 9, K of 1, 4, 5, and 33, and every N from 1 to 33.
+These cover complete 4×16 tiles, leftover rows, partial vector tiles, and
+all scalar column tails. Both new paths check huge empty output and output
+size overflow. The error bound is the same one used by the other kernels.
+
+Run the commands above with `step9` in place of `step7`. On an Apple Silicon
+Mac, use `-DCMAKE_OSX_ARCHITECTURES=x86_64` in a separate Release build and
+run CTest under Rosetta to exercise the portable path. [Step 9 test evidence](profiles/step9-inspection/manifest.json)
