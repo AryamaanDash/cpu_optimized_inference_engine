@@ -1,0 +1,136 @@
+{
+  "git_base": "49793983d1c47556d052293969794d95f8297280",
+  "source_sha256": {
+    "CMakeLists.txt": "b9760d04d6431cad822cf5cdc5336e8d68b03d2643f20141aafee4faf02d1af6",
+    "include/inference/dense.hpp": "1a9eb802c9b8e6bcb67a40556afb7ede7e0b963d3975d00fe2e90774a69d4682",
+    "include/inference/matrix.hpp": "2c3b783066dff3bb6354747c3a0f434ed17f4adde8c4c7821d8325099717dda2",
+    "include/inference/model.hpp": "bf82e36625e16d0efdae657402a01f9d3e133256608bec18590c86a691b28f79",
+    "src/matrix.cpp": "63f413b33aab49616f41cee5f66ad6dce6974c136c0def1b25f1ecb3f47189c6",
+    "src/dense.cpp": "21cc70288c25c50f4169aba5dd4a029d942a70d07de2b23c4d473f9d1efe493c",
+    "src/dense_kernels.hpp": "0eef56cf48a69b2b541ffaf72f74f8513d6487521bf5f3ced5b0a4bddfa1d183",
+    "src/matmul_kernels.hpp": "3dc3375759c57462e3edfab6b315314619343fa3fb05dc46f53da49985d4a523",
+    "src/matmul_neon.cpp": "abb83df2101e11d379569e8dd464b547dcfbe2d4b3f953216f7ee1be828e1d5d",
+    "src/model.cpp": "ff989d9efab57a9055587ac494d938510c5907e11fe44d99e1be72ad32b0c5cb",
+    "benchmarks/model_bench.cpp": "e8f1eb06bcf61e2d75e3c04e35dc974da9eaf8ff84d1901134cc817be4781113",
+    "benchmarks/model_workload.hpp": "cddacc107880f97125e47c12adadbbaa2725a965f3852d8d2af1e011fa5d6fc5",
+    "tests/model_tests.cpp": "0d66d7b99095702f0bbfe9cca9bb4bdb0d5d6241146bc30169799d4e61065476"
+  },
+  "benchmark_executable_sha256": "d468806cc0c8c20810befca87a941d9adbbf07f0d11bea4be475f17f04c3cbe1",
+  "architecture": "arm64",
+  "chip": "Apple M3 Pro",
+  "model": "Mac15,6",
+  "chip_verification": "system_profiler SPHardwareDataType",
+  "os": {
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "compiler": {
+    "stdout": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "benchmark_version": "v1.9.4",
+  "compile_commands": [
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matrix.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/dense.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/dense.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/model.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/model.cpp",
+    "/usr/bin/c++ -DBENCHMARK_STATIC_DEFINE -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/benchmark-release/_deps/googlebenchmark-src/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/model_bench.dir/benchmarks/model_bench.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks/model_bench.cpp"
+  ],
+  "batches": [
+    1,
+    32
+  ],
+  "widths": [
+    32,
+    64,
+    48,
+    24,
+    8
+  ],
+  "cpu_affinity": "Unmanaged",
+  "captures": [
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step11-release/model_bench",
+        "--benchmark_min_time=0.25s",
+        "--benchmark_min_warmup_time=0.2",
+        "--benchmark_repetitions=10",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step11-model-a.json"
+      ],
+      "started_utc": "2026-12-01T07:08:11.288447+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t49%; charging; 1:30 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        3.9638671875,
+        4.58544921875,
+        3.97314453125
+      ],
+      "finished_utc": "2026-12-01T07:08:29.185189+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t49%; charging; 1:30 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        4.09716796875,
+        4.578125,
+        3.98486328125
+      ],
+      "file": "step11-model-a.json",
+      "sha256": "c4e07796c8014704afa277880485dfd72666a09d67a46ff1a2e6055610c83044",
+      "samples": 40
+    },
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step11-release/model_bench",
+        "--benchmark_min_time=0.25s",
+        "--benchmark_min_warmup_time=0.2",
+        "--benchmark_repetitions=10",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step11-model-b.json"
+      ],
+      "started_utc": "2026-12-01T07:08:29.201950+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t49%; charging; 1:30 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        4.09716796875,
+        4.578125,
+        3.98486328125
+      ],
+      "finished_utc": "2026-12-01T07:08:46.572428+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t49%; charging; 1:30 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        4.328125,
+        4.61279296875,
+        4.00732421875
+      ],
+      "file": "step11-model-b.json",
+      "sha256": "338b0744abcf378c729d9a35d9b88f5a04a9aa1e389e9e002b22581751a102a2",
+      "samples": 40
+    }
+  ]
+}

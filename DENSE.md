@@ -39,8 +39,8 @@ clamps nonpositive affine values to positive zero and propagates NaN. The
 same bias is added to every row before activation.
 
 The caller owns the input, weights, and bias. Each call returns an owning
-matrix. `matmul_ikj` creates the output buffer and the dense layer applies
-bias and activation together in one pass over it. Layout and bias are
+matrix. The dense layer accumulates each row with the contiguous `ikj` loop,
+then applies bias and activation together to that row. Layout and bias are
 validated before multiplication. An empty batch or zero output width
 returns the corresponding empty shape. With zero input features, each
 output row is the activated bias.

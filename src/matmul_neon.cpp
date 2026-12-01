@@ -9,17 +9,6 @@
 namespace inference {
 namespace {
 
-void accumulate_row(const float* a, const float* b, float* c,
-                    std::size_t k_size, std::size_t n, std::size_t first_col) {
-    for (std::size_t k = 0; k < k_size; ++k) {
-        const float a_value = a[k];
-        const float* b_row = b + k * n;
-        for (std::size_t j = first_col; j < n; ++j) {
-            c[j] += a_value * b_row[j];
-        }
-    }
-}
-
 #if defined(__aarch64__) && defined(__ARM_NEON)
 constexpr std::size_t tile_rows = 4;
 constexpr std::size_t lanes = 4;
@@ -63,7 +52,7 @@ void multiply_rows(const float* a, const float* b, float* c,
     }
     if (vector_cols < n) {
         for (std::size_t i = 0; i < Rows; ++i) {
-            accumulate_row(a + i * k_size, b, c + i * n, k_size, n, vector_cols);
+            detail::accumulate_ikj_row(a + i * k_size, b, c + i * n, k_size, n, vector_cols);
         }
     }
 }
@@ -99,7 +88,7 @@ Matrix multiply(const Matrix& a, const Matrix& b) {
     }
 #endif
     for (std::size_t i = 0; i < m; ++i) {
-        accumulate_row(a_data + i * k_size, b_data, c_data + i * n, k_size, n, 0);
+        detail::accumulate_ikj_row(a_data + i * k_size, b_data, c_data + i * n, k_size, n, 0);
     }
     return result;
 }

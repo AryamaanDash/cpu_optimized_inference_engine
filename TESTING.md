@@ -120,3 +120,14 @@ features and outputs, oversized outputs, invalid shapes and activations,
 immutable and shared operands, independent outputs, and nonfinite ReLU inputs.
 
 Run the commands above with `step10` in place of `step7`. [Dense layer API and example](DENSE.md)
+
+## Step 11 coverage
+
+The `model` CTest target checks hand-computed outputs from a four-layer model
+and compares the benchmark model against a double-precision reference for
+batches 1, 7, and 32. It checks that the allocating and workspace paths return
+identical benchmark outputs, and tests workspace reuse across batch sizes,
+output overwrite, parameter ownership, invalid shapes, insufficient workspace,
+empty shapes, and workspace size overflow. The `model_bench` executable checks
+allocation counts for both measured batch sizes before collecting timings.
+[Model API and benchmark procedure](MODEL_EXECUTION.md)

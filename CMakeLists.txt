@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(INFERENCE_DEMO)
 
-add_library(inference src/matrix.cpp src/matmul_neon.cpp src/dense.cpp)
+add_library(inference src/matrix.cpp src/matmul_neon.cpp src/dense.cpp src/model.cpp)
 target_include_directories(inference PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(inference PUBLIC cxx_std_20)
 
@@ -20,6 +20,11 @@ add_test(NAME matrix COMMAND matrix_tests)
 add_executable(matrix_copy_assignment_tests tests/matrix_copy_assignment_tests.cpp)
 target_link_libraries(matrix_copy_assignment_tests PRIVATE inference)
 add_test(NAME matrix_copy_assignment COMMAND matrix_copy_assignment_tests)
+
+add_executable(model_tests tests/model_tests.cpp)
+target_include_directories(model_tests PRIVATE benchmarks)
+target_link_libraries(model_tests PRIVATE inference)
+add_test(NAME model COMMAND model_tests)
 
 option(INFERENCE_BUILD_BENCHMARKS "Build inference benchmarks" OFF)
 
@@ -47,4 +52,7 @@ if(INFERENCE_BUILD_BENCHMARKS)
     matmul_bench
     PRIVATE inference benchmark::benchmark_main
   )
+
+  add_executable(model_bench benchmarks/model_bench.cpp)
+  target_link_libraries(model_bench PRIVATE inference benchmark::benchmark_main)
 endif()
