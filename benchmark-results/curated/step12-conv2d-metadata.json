@@ -1,0 +1,149 @@
+{
+  "git_base": "0a33470a74f9fdd3d96d9f16d245de84ca81fc67",
+  "source_sha256": {
+    "CMakeLists.txt": "95d55fad8b6f069c60076e0a3bb0aba19b6c2fb3fb64b3c2ea9d84119006c88b",
+    "include/inference/convolution.hpp": "9cb13f795d3ab0fc50149e3e080002ec8c19f30c6157d9fef80e6c48858edf5b",
+    "include/inference/matrix.hpp": "2c3b783066dff3bb6354747c3a0f434ed17f4adde8c4c7821d8325099717dda2",
+    "src/convolution.cpp": "9ac6235ade95e7aab4c5f62965d6f2000c9036a003e8bc86d15dac5492e1b607",
+    "src/matrix.cpp": "63f413b33aab49616f41cee5f66ad6dce6974c136c0def1b25f1ecb3f47189c6",
+    "src/matmul_neon.cpp": "abb83df2101e11d379569e8dd464b547dcfbe2d4b3f953216f7ee1be828e1d5d",
+    "src/matmul_kernels.hpp": "3dc3375759c57462e3edfab6b315314619343fa3fb05dc46f53da49985d4a523",
+    "benchmarks/conv2d_bench.cpp": "7d5ddd1fb80460b497e20ac7848f72cd268f2b048ad69e7b6337be15ca6de30a",
+    "benchmarks/conv2d_workload.hpp": "b0bf7df3ab7ea7557d823487637bf123201e4d16416e97a5e8e20b4efbd0b266",
+    "tests/convolution_tests.cpp": "fdbf4f00fb910d17089bc9bf21cedcd2187a21ef64406290f9f7536b58611d57"
+  },
+  "benchmark_executable_sha256": "4f0c443f32e8d1b0645765b998e2583f7538f90b8df2d1adb2dba0c9e01adfa8",
+  "architecture": "arm64",
+  "chip": "Apple M3 Pro",
+  "model": "Mac15,6",
+  "chip_verification": "system_profiler SPHardwareDataType",
+  "os": {
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "compiler": {
+    "stdout": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "benchmark_version": "v1.9.4",
+  "compile_commands": [
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matrix.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matmul_neon.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matmul_neon.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/convolution.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/convolution.cpp",
+    "/usr/bin/c++ -DBENCHMARK_STATIC_DEFINE -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/benchmark-release/_deps/googlebenchmark-src/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/conv2d_bench.dir/benchmarks/conv2d_bench.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks/conv2d_bench.cpp"
+  ],
+  "cpu_affinity": "Unmanaged",
+  "geometry_by_case_out_pixels_channels_k": [
+    [
+      256,
+      1,
+      9
+    ],
+    [
+      1024,
+      16,
+      72
+    ],
+    [
+      768,
+      24,
+      16
+    ],
+    [
+      432,
+      12,
+      120
+    ],
+    [
+      2304,
+      32,
+      144
+    ]
+  ],
+  "captures": [
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step12-release/conv2d_bench",
+        "--benchmark_min_time=0.2s",
+        "--benchmark_min_warmup_time=0.2",
+        "--benchmark_repetitions=8",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step12-conv2d-a.json"
+      ],
+      "started_utc": "2026-12-01T20:19:34.872011+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t81%; charging; 0:59 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        3.966796875,
+        4.37744140625,
+        5.1318359375
+      ],
+      "finished_utc": "2026-12-01T20:20:02.815412+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t81%; charging; 0:59 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        3.59619140625,
+        4.26416015625,
+        5.068359375
+      ],
+      "file": "step12-conv2d-a.json",
+      "sha256": "ab4904097e10ad43a356a3b7f3ccc046e431d7a456b662479f5cc3708dafb167",
+      "samples": 80
+    },
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step12-release/conv2d_bench",
+        "--benchmark_min_time=0.2s",
+        "--benchmark_min_warmup_time=0.2",
+        "--benchmark_repetitions=8",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step12-conv2d-b.json"
+      ],
+      "started_utc": "2026-12-01T20:20:02.822500+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t81%; charging; 0:59 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        3.59619140625,
+        4.26416015625,
+        5.068359375
+      ],
+      "finished_utc": "2026-12-01T20:20:30.609857+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t81%; charging; 0:56 remaining present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        3.33251953125,
+        4.1279296875,
+        4.9892578125
+      ],
+      "file": "step12-conv2d-b.json",
+      "sha256": "a7a8549205cd50572abb0cc853119d7c31623301ccd25309c5b92c037f0b0694",
+      "samples": 80
+    }
+  ]
+}

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(INFERENCE_DEMO)
 
-add_library(inference src/matrix.cpp src/matmul_neon.cpp src/dense.cpp src/model.cpp)
+add_library(inference src/matrix.cpp src/matmul_neon.cpp src/dense.cpp src/model.cpp src/convolution.cpp)
 target_include_directories(inference PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(inference PUBLIC cxx_std_20)
 
@@ -25,6 +25,11 @@ add_executable(model_tests tests/model_tests.cpp)
 target_include_directories(model_tests PRIVATE benchmarks)
 target_link_libraries(model_tests PRIVATE inference)
 add_test(NAME model COMMAND model_tests)
+
+add_executable(convolution_tests tests/convolution_tests.cpp)
+target_include_directories(convolution_tests PRIVATE benchmarks)
+target_link_libraries(convolution_tests PRIVATE inference)
+add_test(NAME convolution COMMAND convolution_tests)
 
 option(INFERENCE_BUILD_BENCHMARKS "Build inference benchmarks" OFF)
 
@@ -55,4 +60,7 @@ if(INFERENCE_BUILD_BENCHMARKS)
 
   add_executable(model_bench benchmarks/model_bench.cpp)
   target_link_libraries(model_bench PRIVATE inference benchmark::benchmark_main)
+
+  add_executable(conv2d_bench benchmarks/conv2d_bench.cpp)
+  target_link_libraries(conv2d_bench PRIVATE inference benchmark::benchmark_main)
 endif()

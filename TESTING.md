@@ -131,3 +131,13 @@ output overwrite, parameter ownership, invalid shapes, insufficient workspace,
 empty shapes, and workspace size overflow. The `model_bench` executable checks
 allocation counts for both measured batch sizes before collecting timings.
 [Model API and benchmark procedure](MODEL_EXECUTION.md)
+
+## Step 12 coverage
+
+The `convolution` CTest target runs hand-computed examples and an independent
+double-precision oracle for both direct and im2col convolution. The oracle
+enumerates signed window origins across 11 shapes, including all five benchmark
+cases, and checks channels, rectangular filters, strides, padding, and empty
+outputs. Separate checks cover operand aliasing, padded products with infinite
+weights, invalid geometry, and overflow in extents, output, and patch storage.
+[Convolution API and benchmark procedure](CONVOLUTION.md)
