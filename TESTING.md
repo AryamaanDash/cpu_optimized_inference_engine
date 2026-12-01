@@ -141,3 +141,13 @@ cases, and checks channels, rectangular filters, strides, padding, and empty
 outputs. Separate checks cover operand aliasing, padded products with infinite
 weights, invalid geometry, and overflow in extents, output, and patch storage.
 [Convolution API and benchmark procedure](CONVOLUTION.md)
+
+## Step 13 coverage
+
+The `parallel_matmul` target tests bounded shapes against independent double
+accumulation, checks every benchmark shape and worker limit against the serial
+kernel, and stresses reentrant calls with shared read-only inputs. Additional
+checks cover partial row groups, narrow outputs, worker caps, empty products,
+and invalid or oversized requests. The ThreadSanitizer build repeated this
+target eight times. [Race-check log](profiles/step13/thread-sanitizer.log),
+[reproduction commands](MULTITHREADING.md#reproduce)

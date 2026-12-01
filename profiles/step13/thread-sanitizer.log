@@ -1,0 +1,131 @@
+Start testing: Dec 01 14:30 PST
+----------------------------------------------------------
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   9.18 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:09
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   7.14 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:07
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   5.64 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:05
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   6.13 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:06
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   4.91 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:04
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   4.56 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:04
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   4.53 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:04
+----------------------------------------------------------
+
+6/6 Testing: parallel_matmul
+6/6 Test: parallel_matmul
+Command: "/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan/parallel_matmul_tests"
+Directory: /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/step13-tsan
+"parallel_matmul" start time: Dec 01 14:30 PST
+Output:
+----------------------------------------------------------
+PASS: independent oracle, benchmark shapes, concurrent calls and validation (worker cap 11)
+<end of output>
+Test time =   4.49 sec
+----------------------------------------------------------
+Test Passed.
+"parallel_matmul" end time: Dec 01 14:30 PST
+"parallel_matmul" time elapsed: 00:00:04
+----------------------------------------------------------
+
+End testing: Dec 01 14:30 PST

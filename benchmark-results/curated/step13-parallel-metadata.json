@@ -1,0 +1,161 @@
+{
+  "git_base": "84b1b9f4266b317b5c78904eee1f20ca3c10e2b3",
+  "source_sha256": {
+    "CMakeLists.txt": "820eb72e27cd12ee451c3527ef70162c6f3034a2adb4521a42d3247ffe806bc2",
+    "include/inference/matrix.hpp": "1e1d7346ad4393058207d19283c9673dfcbc17f4ed6a1939207923cb82c155cb",
+    "src/matrix.cpp": "63f413b33aab49616f41cee5f66ad6dce6974c136c0def1b25f1ecb3f47189c6",
+    "src/matmul_neon.cpp": "bf6e937c66453db9269ccc028bee909acc901f82ef3be1b61d12ed0642a02fa5",
+    "src/matmul_kernels.hpp": "08f061b6a7e2ef3f61701348669bf5c67788c8daade3f7340599dc0ab6700f2f",
+    "src/matmul_parallel.cpp": "7b198aa1c7c24ebeed7d799d943187f8f592f8e06f104e47b2f078bbba65d14d",
+    "benchmarks/parallel_matmul_bench.cpp": "789d1eb7ec70242f4f4ce796b3bfbf89ff12c6f126458eff06dee5afa525c171",
+    "benchmarks/parallel_workload.hpp": "68cdf10da227173cdffadf5c6ae519ad7d91be2b04f3dd5300e1ef89814f0bee",
+    "tests/parallel_matmul_tests.cpp": "c5a7353704f0feb68e815d40d26c5a954438d89365709ce456d25cf606ff46ad"
+  },
+  "benchmark_executable_sha256": "af31cff4318079b9d5a911236ebe5f41013dd5e8698c46867e3e0414437ad573",
+  "architecture": "arm64",
+  "chip": "Apple M3 Pro",
+  "model": "Mac15,6",
+  "cores": {
+    "performance": 5,
+    "efficiency": 6
+  },
+  "chip_verification": "system_profiler SPHardwareDataType",
+  "os": {
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "compiler": {
+    "stdout": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "benchmark_version": "v1.9.4",
+  "compile_commands": [
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matrix.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matmul_neon.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matmul_neon.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matmul_parallel.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matmul_parallel.cpp",
+    "/usr/bin/c++ -DBENCHMARK_STATIC_DEFINE -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/benchmark-release/_deps/googlebenchmark-src/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/parallel_matmul_bench.dir/benchmarks/parallel_matmul_bench.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks/parallel_matmul_bench.cpp"
+  ],
+  "cpu_affinity": "Unmanaged",
+  "timing": "Wall time drives iteration counts; CPU time measures the full process.",
+  "shapes_M_K_N": [
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      256,
+      256,
+      256
+    ],
+    [
+      512,
+      512,
+      512
+    ],
+    [
+      1024,
+      1024,
+      1024
+    ],
+    [
+      513,
+      769,
+      255
+    ]
+  ],
+  "worker_limits": [
+    1,
+    2,
+    4,
+    8,
+    11
+  ],
+  "repetitions": 7,
+  "captures": [
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step13-release/parallel_matmul_bench",
+        "--benchmark_min_time=0.12s",
+        "--benchmark_min_warmup_time=0.15",
+        "--benchmark_repetitions=7",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step13-parallel-a.json"
+      ],
+      "started_utc": "2026-12-01T22:31:10.983400+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        8.8447265625,
+        5.06298828125,
+        3.8046875
+      ],
+      "finished_utc": "2026-12-01T22:31:57.111577+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        7.27294921875,
+        5.13916015625,
+        3.89404296875
+      ],
+      "file": "step13-parallel-a.json",
+      "sha256": "ec166da5d2385022da5d6035518956ca9d9bfe9d67053ba3dac7b6b791340207",
+      "samples": 210
+    },
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step13-release/parallel_matmul_bench",
+        "--benchmark_min_time=0.12s",
+        "--benchmark_min_warmup_time=0.15",
+        "--benchmark_repetitions=7",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step13-parallel-b.json"
+      ],
+      "started_utc": "2026-12-01T22:31:57.119013+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        7.27294921875,
+        5.13916015625,
+        3.89404296875
+      ],
+      "finished_utc": "2026-12-01T22:32:43.566612+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        7.1123046875,
+        5.42138671875,
+        4.0625
+      ],
+      "file": "step13-parallel-b.json",
+      "sha256": "35d957b969bebcbc4a98ac5d1125a65127b326481b0681f5d6203fd071e602d3",
+      "samples": 210
+    }
+  ]
+}

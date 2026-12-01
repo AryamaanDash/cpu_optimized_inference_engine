@@ -2,9 +2,13 @@ cmake_minimum_required(VERSION 3.20)
 
 project(INFERENCE_DEMO)
 
-add_library(inference src/matrix.cpp src/matmul_neon.cpp src/dense.cpp src/model.cpp src/convolution.cpp)
+find_package(Threads REQUIRED)
+
+add_library(inference src/matrix.cpp src/matmul_neon.cpp src/matmul_parallel.cpp
+                      src/dense.cpp src/model.cpp src/convolution.cpp)
 target_include_directories(inference PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(inference PUBLIC cxx_std_20)
+target_link_libraries(inference PRIVATE Threads::Threads)
 
 add_executable(inference_demo src/main.cpp)
 target_compile_features(inference_demo PRIVATE cxx_std_20)
@@ -30,6 +34,11 @@ add_executable(convolution_tests tests/convolution_tests.cpp)
 target_include_directories(convolution_tests PRIVATE benchmarks)
 target_link_libraries(convolution_tests PRIVATE inference)
 add_test(NAME convolution COMMAND convolution_tests)
+
+add_executable(parallel_matmul_tests tests/parallel_matmul_tests.cpp)
+target_include_directories(parallel_matmul_tests PRIVATE benchmarks src)
+target_link_libraries(parallel_matmul_tests PRIVATE inference Threads::Threads)
+add_test(NAME parallel_matmul COMMAND parallel_matmul_tests)
 
 option(INFERENCE_BUILD_BENCHMARKS "Build inference benchmarks" OFF)
 
@@ -63,4 +72,8 @@ if(INFERENCE_BUILD_BENCHMARKS)
 
   add_executable(conv2d_bench benchmarks/conv2d_bench.cpp)
   target_link_libraries(conv2d_bench PRIVATE inference benchmark::benchmark_main)
+
+  add_executable(parallel_matmul_bench benchmarks/parallel_matmul_bench.cpp)
+  target_include_directories(parallel_matmul_bench PRIVATE src)
+  target_link_libraries(parallel_matmul_bench PRIVATE inference benchmark::benchmark_main)
 endif()

@@ -44,6 +44,11 @@ Matrix matmul_ikj(const Matrix& a, const Matrix& b);
 // Uses a portable implementation on other targets. Returns a fresh matrix.
 Matrix matmul_neon(const Matrix& a, const Matrix& b);
 
+// Runs the NEON/portable kernel on disjoint output row bands. The caller counts
+// toward max_workers, which must be positive. Hardware concurrency and the
+// number of row groups can reduce participation. Each call joins its workers.
+Matrix matmul_parallel(const Matrix& a, const Matrix& b, std::size_t max_workers);
+
 struct MatmulTiles {
     std::size_t bm;
     std::size_t bk;

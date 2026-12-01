@@ -10,7 +10,7 @@ namespace inference {
 namespace {
 
 #if defined(__aarch64__) && defined(__ARM_NEON)
-constexpr std::size_t tile_rows = 4;
+using detail::neon_tile_rows;
 constexpr std::size_t lanes = 4;
 constexpr std::size_t tile_vectors = 4;
 constexpr std::size_t tile_cols = lanes * tile_vectors;
@@ -59,36 +59,37 @@ void multiply_rows(const float* a, const float* b, float* c,
 #endif
 
 template <bool UseNeon>
+void accumulate_rows(const float* a_data, const float* b_data, float* c_data,
+                     std::size_t m, std::size_t k_size, std::size_t n) noexcept {
+#if defined(__aarch64__) && defined(__ARM_NEON)
+    if constexpr (UseNeon) {
+        if (n >= lanes) {
+            const auto full_rows = m - m % neon_tile_rows;
+            for (std::size_t i = 0; i < full_rows; i += neon_tile_rows) {
+                multiply_rows<neon_tile_rows>(a_data + i * k_size, b_data, c_data + i * n,
+                                              k_size, n);
+            }
+            for (std::size_t i = full_rows; i < m; ++i) {
+                multiply_rows<1>(a_data + i * k_size, b_data, c_data + i * n, k_size, n);
+            }
+            return;
+        }
+    }
+#endif
+    for (std::size_t i = 0; i < m; ++i) {
+        detail::accumulate_ikj_row(a_data + i * k_size, b_data, c_data + i * n, k_size, n, 0);
+    }
+}
+
+template <bool UseNeon>
 Matrix multiply(const Matrix& a, const Matrix& b) {
     if (a.cols() != b.rows()) {
         throw std::invalid_argument("Columns of first matrix must match rows of second matrix");
     }
     const auto m = a.rows(), k_size = a.cols(), n = b.cols();
     Matrix result(m, n);
-    if (m == 0 || n == 0 || k_size == 0) {
-        return result;
-    }
-    const auto* a_data = a.data();
-    const auto* b_data = b.data();
-    auto* c_data = result.data();
-
-#if defined(__aarch64__) && defined(__ARM_NEON)
-    if constexpr (UseNeon) {
-        if (n >= lanes) {
-            const auto full_rows = m - m % tile_rows;
-            for (std::size_t i = 0; i < full_rows; i += tile_rows) {
-                multiply_rows<tile_rows>(a_data + i * k_size, b_data, c_data + i * n,
-                                         k_size, n);
-            }
-            for (std::size_t i = full_rows; i < m; ++i) {
-                multiply_rows<1>(a_data + i * k_size, b_data, c_data + i * n, k_size, n);
-            }
-            return result;
-        }
-    }
-#endif
-    for (std::size_t i = 0; i < m; ++i) {
-        detail::accumulate_ikj_row(a_data + i * k_size, b_data, c_data + i * n, k_size, n, 0);
+    if (m != 0 && n != 0 && k_size != 0) {
+        accumulate_rows<UseNeon>(a.data(), b.data(), result.data(), m, k_size, n);
     }
     return result;
 }
@@ -97,6 +98,11 @@ Matrix multiply(const Matrix& a, const Matrix& b) {
 
 Matrix detail::matmul_ikj_contiguous(const Matrix& a, const Matrix& b) {
     return multiply<false>(a, b);
+}
+
+void detail::accumulate_neon_rows(const float* a, const float* b, float* output,
+                                  std::size_t rows, std::size_t inner, std::size_t cols) noexcept {
+    accumulate_rows<true>(a, b, output, rows, inner, cols);
 }
 
 Matrix matmul_neon(const Matrix& a, const Matrix& b) {
