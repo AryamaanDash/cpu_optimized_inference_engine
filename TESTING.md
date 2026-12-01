@@ -108,3 +108,15 @@ size overflow. The error bound is the same one used by the other kernels.
 Run the commands above with `step9` in place of `step7`. On an Apple Silicon
 Mac, use `-DCMAKE_OSX_ARCHITECTURES=x86_64` in a separate Release build and
 run CTest under Rosetta to exercise the portable path. [Step 9 test evidence](profiles/step9-inspection/manifest.json)
+
+## Step 10 coverage
+
+The `matrix` CTest target includes exact single-row and three-row dense-layer
+examples with identity and ReLU. The independent oracle stores the weights
+by output unit and accumulates in double across eight shapes, two seeds, and
+both activations. Its error bound includes bias as an extra term. ReLU can
+only reduce the absolute error. Tests also exercise empty batches, zero
+features and outputs, oversized outputs, invalid shapes and activations,
+immutable and shared operands, independent outputs, and nonfinite ReLU inputs.
+
+Run the commands above with `step10` in place of `step7`. [Dense layer API and example](DENSE.md)

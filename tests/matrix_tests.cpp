@@ -1,3 +1,4 @@
+#include "inference/dense.hpp"
 #include "inference/matrix.hpp"
 #include "matmul_kernels.hpp"
 
@@ -17,6 +18,8 @@
 #include <cmath>
 #include <sstream>
 
+using inference::Activation;
+using inference::dense;
 using inference::Matrix;
 
 // Verify the public access contract at compile time.
@@ -827,6 +830,142 @@ void contiguous_matmul_empty_and_oversized() {
     contiguous_matmul_output_dimensions(inference::detail::matmul_ikj_contiguous);
 }
 
+void dense_hand_computed() {
+    const auto weights = matrix_from_values(2, 3, {2, -1, 0, 3, 2, -4});
+    const std::array<float, 3> bias{-1, 3, 2};
+    const auto single = matrix_from_values(1, 2, {1, 2});
+    check_matrix_close(dense(single, weights, bias),
+                       matrix_from_values(1, 3, {7, 6, -6}), 0, 0);
+    check_matrix_close(dense(single, weights, bias, Activation::relu),
+                       matrix_from_values(1, 3, {7, 6, 0}), 0, 0);
+
+    const auto batch = matrix_from_values(3, 2, {1, 2, -1, 1, 0, -1});
+    check_matrix_close(dense(batch, weights, bias),
+                       matrix_from_values(3, 3, {7, 6, -6, 0, 6, -2, -4, 1, 6}), 0, 0);
+    check_matrix_close(dense(batch, weights, bias, Activation::relu),
+                       matrix_from_values(3, 3, {7, 6, 0, 0, 6, 0, 0, 1, 6}), 0, 0);
+}
+
+void dense_against_independent_reference() {
+    constexpr std::array shapes{Shape{1, 1, 1}, Shape{1, 7, 5}, Shape{1, 127, 17},
+                                Shape{2, 3, 7}, Shape{5, 17, 3}, Shape{8, 65, 9},
+                                Shape{9, 127, 17}, Shape{4, 7, 1}};
+    for (const unsigned seed : {17u, 20260912u}) {
+        std::mt19937 random(seed);
+        const auto next_value = [&] {
+            return static_cast<float>(static_cast<int>(random() % 2001) - 1000) / 1000.0f;
+        };
+        for (const auto [batch, features, outputs] : shapes) {
+            Matrix input(batch, features), weights(features, outputs);
+            std::vector<std::vector<float>> input_rows(batch, std::vector<float>(features));
+            std::vector<std::vector<float>> output_weights(outputs, std::vector<float>(features));
+            std::vector<float> bias(outputs);
+            for (std::size_t row = 0; row < batch; ++row) {
+                for (std::size_t feature = 0; feature < features; ++feature) {
+                    input(row, feature) = input_rows[row][feature] = next_value();
+                }
+            }
+            for (std::size_t unit = 0; unit < outputs; ++unit) {
+                bias[unit] = next_value();
+                for (std::size_t feature = 0; feature < features; ++feature) {
+                    weights(feature, unit) = output_weights[unit][feature] = next_value();
+                }
+            }
+            const Matrix original_input = input, original_weights = weights;
+            const auto original_bias = bias;
+            for (const auto activation : {Activation::identity, Activation::relu}) {
+                const auto actual = dense(input, weights, bias, activation);
+                check(actual.rows() == batch && actual.cols() == outputs, "Incorrect dense shape");
+                for (std::size_t row = 0; row < batch; ++row) {
+                    for (std::size_t unit = 0; unit < outputs; ++unit) {
+                        double expected = original_bias[unit];
+                        double sum_abs = std::abs(expected);
+                        for (std::size_t feature = 0; feature < features; ++feature) {
+                            const double product = static_cast<double>(input_rows[row][feature])
+                                                   * output_weights[unit][feature];
+                            expected += product;
+                            sum_abs += std::abs(product);
+                        }
+                        if (activation == Activation::relu) {
+                            expected = std::max(0.0, expected);
+                        }
+                        try {
+                            // The extra term covers FP32 bias addition. ReLU cannot increase the error.
+                            check_dot(actual(row, unit), expected, sum_abs, features + 1);
+                        } catch (const std::exception& error) {
+                            std::ostringstream message;
+                            message << "seed=" << seed << ", batch=" << batch
+                                    << ", features=" << features << ", outputs=" << outputs
+                                    << ", relu=" << (activation == Activation::relu)
+                                    << ", element=(" << row << ',' << unit << "): " << error.what();
+                            throw std::runtime_error(message.str());
+                        }
+                    }
+                }
+                check_matrix_close(input, original_input, 0, 0);
+                check_matrix_close(weights, original_weights, 0, 0);
+                check(bias == original_bias, "Dense modified bias");
+            }
+        }
+    }
+}
+
+void dense_empty_shapes_and_validation() {
+    const std::array<float, 3> bias{-2, 0, 4};
+    const auto empty_batch = dense(Matrix(0, 2), Matrix(2, 3), bias);
+    check(empty_batch.rows() == 0 && empty_batch.cols() == 3, "Empty batch shape lost");
+    const auto no_outputs = dense(Matrix(2, 3), Matrix(3, 0), {}, Activation::relu);
+    check(no_outputs.rows() == 2 && no_outputs.cols() == 0, "Zero output shape lost");
+    check_matrix_close(dense(Matrix(2, 0), Matrix(0, 3), bias),
+                       matrix_from_values(2, 3, {-2, 0, 4, -2, 0, 4}), 0, 0);
+    check_matrix_close(dense(Matrix(2, 0), Matrix(0, 3), bias, Activation::relu),
+                       matrix_from_values(2, 3, {0, 0, 4, 0, 0, 4}), 0, 0);
+
+    for (std::size_t batch : {0, 1}) {
+        expect_throw<std::invalid_argument>([&] {
+            (void)dense(Matrix(batch, 2), Matrix(1, 3), bias);
+        }, "Dense accepted incompatible input features");
+        expect_throw<std::invalid_argument>([&] {
+            (void)dense(Matrix(batch, 2), Matrix(2, 4), bias);
+        }, "Dense accepted too few bias values");
+        expect_throw<std::invalid_argument>([&] {
+            (void)dense(Matrix(batch, 2), Matrix(2, 2), bias);
+        }, "Dense accepted too many bias values");
+        expect_throw<std::invalid_argument>([&] {
+            (void)dense(Matrix(batch, 2), Matrix(2, 3), bias, static_cast<Activation>(-1));
+        }, "Dense accepted an invalid activation");
+    }
+    const auto largest = std::numeric_limits<std::size_t>::max();
+    const auto huge_empty = dense(Matrix(largest, 0), Matrix(0, 0), {});
+    check(huge_empty.rows() == largest && huge_empty.cols() == 0, "Huge empty shape lost");
+    expect_throw<std::length_error>([&] {
+        (void)dense(Matrix(largest, 0), Matrix(0, 3), bias);
+    }, "Dense accepted an oversized output");
+}
+
+void dense_shared_operands_and_output_ownership() {
+    const auto shared = matrix_from_values(2, 2, {1, 2, 3, 4});
+    const std::span<const float> bias(shared.data(), shared.cols());
+    const auto expected = matrix_from_values(2, 2, {8, 12, 16, 24});
+    auto first = dense(shared, shared, bias);
+    check_matrix_close(first, expected, 0, 0);
+    const auto second = dense(shared, shared, bias);
+    first(0, 0) = 99;
+    check_matrix_close(shared, matrix_from_values(2, 2, {1, 2, 3, 4}), 0, 0);
+    check_matrix_close(second, expected, 0, 0);
+}
+
+void dense_relu_special_values() {
+    const auto inf = std::numeric_limits<float>::infinity();
+    const auto nan = std::numeric_limits<float>::quiet_NaN();
+    const std::array<float, 4> bias{-inf, inf, nan, -0.0f};
+    const auto result = dense(Matrix(1, 0), Matrix(0, bias.size()), bias, Activation::relu);
+    check(result(0, 0) == 0.0f && !std::signbit(result(0, 0)), "ReLU must clamp -infinity to +0");
+    check(result(0, 1) == inf, "ReLU must preserve +infinity");
+    check(std::isnan(result(0, 2)), "ReLU must propagate NaN");
+    check(result(0, 3) == 0.0f && !std::signbit(result(0, 3)), "ReLU must return +0 at zero");
+}
+
 } // namespace
 
 int main() {
@@ -839,6 +978,11 @@ int main() {
         {"blocked invalid and empty", blocked_invalid_and_empty},
         {"NEON tile and lane boundaries", neon_tile_and_lane_boundaries},
         {"contiguous matmul empty and oversized output", contiguous_matmul_empty_and_oversized},
+        {"dense hand-computed single row and batch", dense_hand_computed},
+        {"dense 32 deterministic cases against double oracle", dense_against_independent_reference},
+        {"dense empty shapes and validation", dense_empty_shapes_and_validation},
+        {"dense shared operands and output ownership", dense_shared_operands_and_output_ownership},
+        {"dense ReLU special values", dense_relu_special_values},
         {"long-reduction error bound", dot_error_bound_checks},
         {"construction and zero initialization", construction},
         {"row-major storage and const/mutable access", row_major_storage},

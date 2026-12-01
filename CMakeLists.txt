@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(INFERENCE_DEMO)
 
-add_library(inference src/matrix.cpp src/matmul_neon.cpp)
+add_library(inference src/matrix.cpp src/matmul_neon.cpp src/dense.cpp)
 target_include_directories(inference PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(inference PUBLIC cxx_std_20)
 
