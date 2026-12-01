@@ -151,3 +151,13 @@ checks cover partial row groups, narrow outputs, worker caps, empty products,
 and invalid or oversized requests. The ThreadSanitizer build repeated this
 target eight times. [Race-check log](profiles/step13/thread-sanitizer.log),
 [reproduction commands](MULTITHREADING.md#reproduce)
+
+## Step 14 coverage
+
+The `quantization` target checks symmetric conversion, scale validation, rounding
+ties, saturation, and finite FP32 endpoints. It compares exact INT32 products
+with independent INT64 dot products, including the largest safe reduction of
+131,071 values. It checks the quantized model against an independent INT64
+reference and a preset FP32 error target, and covers bias, ReLU, shape validation,
+workspace reuse, nonfinite input, and retry after an overflow.
+[Quantization API and benchmark protocol](QUANTIZATION.md)

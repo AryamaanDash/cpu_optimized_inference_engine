@@ -1,0 +1,147 @@
+{
+  "git_base": "37aa7daffc758402cb57c17de9d3bb0c00afe61b",
+  "source_sha256": {
+    "CMakeLists.txt": "934d04e6cfba88ac689f824d92c94f8c7fe497a33e1fac4099d2fa309e69bfb9",
+    "include/inference/matrix.hpp": "1e1d7346ad4393058207d19283c9673dfcbc17f4ed6a1939207923cb82c155cb",
+    "include/inference/model.hpp": "bf82e36625e16d0efdae657402a01f9d3e133256608bec18590c86a691b28f79",
+    "include/inference/dense.hpp": "1a9eb802c9b8e6bcb67a40556afb7ede7e0b963d3975d00fe2e90774a69d4682",
+    "include/inference/quantization.hpp": "f1e70b20260251a8d30f9733c2151f0f05a486c818a4ce4ab4ca5f765d560c22",
+    "include/inference/quantized_model.hpp": "5454396c4bae32c284ded129a357e75af54cde4c9fc13e8689c7006e74d5bc72",
+    "src/matrix.cpp": "63f413b33aab49616f41cee5f66ad6dce6974c136c0def1b25f1ecb3f47189c6",
+    "src/model.cpp": "ff989d9efab57a9055587ac494d938510c5907e11fe44d99e1be72ad32b0c5cb",
+    "src/dense.cpp": "21cc70288c25c50f4169aba5dd4a029d942a70d07de2b23c4d473f9d1efe493c",
+    "src/dense_kernels.hpp": "0eef56cf48a69b2b541ffaf72f74f8513d6487521bf5f3ced5b0a4bddfa1d183",
+    "src/matmul_kernels.hpp": "08f061b6a7e2ef3f61701348669bf5c67788c8daade3f7340599dc0ab6700f2f",
+    "src/quantization.cpp": "ac16f7bc8565aa2a74b5cd02d44e896a33c46ea1b49c6b3bcee333a838cd2942",
+    "src/quantization_kernels.hpp": "3adf804f12484276ae6ad156053436eb15f8f5b222bd85405305c1354e8bead8",
+    "src/quantized_model.cpp": "27d7dbd047cf7d399d8044ba7282f391975a37bbf933ad9edd98c44e019049ea",
+    "benchmarks/model_workload.hpp": "cddacc107880f97125e47c12adadbbaa2725a965f3852d8d2af1e011fa5d6fc5",
+    "benchmarks/quantization_workload.hpp": "742492f8af056918e3590b09c754c44418f707b4c0685318d3c9a2840739c695",
+    "benchmarks/quantization_bench.cpp": "f125f7c39ab53f8a3c4046e9807c48fd54ae375ae4ab949db45590e695516bf0",
+    "tests/quantization_tests.cpp": "c8ead1a63461c54a095409b5467d3c058cdecd3f6e04afa9a4e98231b4fe1716"
+  },
+  "benchmark_executable_sha256": "85a7aeda5e8f67d0bfe73786c423a88b09ae8f5a5e8efdcebe9f466357515a0a",
+  "architecture": "arm64",
+  "chip": "Apple M3 Pro",
+  "model": "Mac15,6",
+  "chip_verification": "system_profiler SPHardwareDataType",
+  "os": {
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "compiler": {
+    "stdout": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "benchmark_version": "v1.9.4",
+  "compile_commands": [
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matrix.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/dense.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/dense.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/model.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/model.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/quantization.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/quantization.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/quantized_model.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/quantized_model.cpp",
+    "/usr/bin/c++ -DBENCHMARK_STATIC_DEFINE -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/benchmark-release/_deps/googlebenchmark-src/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/quantization_bench.dir/benchmarks/quantization_bench.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks/quantization_bench.cpp"
+  ],
+  "cpu_affinity": "Unmanaged",
+  "widths": [
+    32,
+    64,
+    48,
+    24,
+    8
+  ],
+  "batches": [
+    1,
+    32
+  ],
+  "fp32_error_targets": {
+    "max_absolute": 0.05,
+    "rmse": 0.015
+  },
+  "captures": [
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step14-release/quantization_bench",
+        "--benchmark_min_time=0.2s",
+        "--benchmark_min_warmup_time=0.2",
+        "--benchmark_repetitions=10",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step14-quantization-a.json"
+      ],
+      "started_utc": "2026-12-01T23:17:48.590928+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        7.2353515625,
+        5.15087890625,
+        4.0546875
+      ],
+      "finished_utc": "2026-12-01T23:18:06.240489+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        6.52490234375,
+        5.1240234375,
+        4.0703125
+      ],
+      "file": "step14-quantization-a.json",
+      "sha256": "639ca06faabe0a589e33acde5662f618f6217e6a9f183edb652241529e7e2b90",
+      "samples": 50
+    },
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step14-release/quantization_bench",
+        "--benchmark_min_time=0.2s",
+        "--benchmark_min_warmup_time=0.2",
+        "--benchmark_repetitions=10",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step14-quantization-b.json"
+      ],
+      "started_utc": "2026-12-01T23:18:06.248628+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        6.52490234375,
+        5.1240234375,
+        4.0703125
+      ],
+      "finished_utc": "2026-12-01T23:18:23.629261+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        5.97705078125,
+        5.068359375,
+        4.06884765625
+      ],
+      "file": "step14-quantization-b.json",
+      "sha256": "2da888f42acad96a1454a6df200817c6a8fe8674549cffbc5fca95c93633f775",
+      "samples": 50
+    }
+  ]
+}
