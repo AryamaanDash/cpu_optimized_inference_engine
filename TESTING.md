@@ -161,3 +161,13 @@ with independent INT64 dot products, including the largest safe reduction of
 reference and a preset FP32 error target, and covers bias, ReLU, shape validation,
 workspace reuse, nonfinite input, and retry after an overflow.
 [Quantization API and benchmark protocol](QUANTIZATION.md)
+
+## Step 15 coverage
+
+The opt-in `accelerate_accuracy` target verifies the Accelerate single-thread
+setting, checks adapter shape handling, and compares every output from seven
+matrix-product and five lowered-convolution workloads to independent double
+accumulation. It reports max absolute error, RMSE, and the maximum fraction of
+the allowed dot-product rounding error for each implementation and workload.
+[Accuracy data](benchmark-results/curated/step15-accelerate-accuracy.csv),
+[comparison and reproduction](FINAL_ANALYSIS.md)

@@ -1,4 +1,4 @@
-#include "inference/convolution.hpp"
+#include "convolution_kernels.hpp"
 
 #include <algorithm>
 #include <limits>
@@ -110,8 +110,8 @@ Conv2dOutput conv2d_reference(const Matrix& input, const Matrix& weights,
     return output;
 }
 
-Conv2dOutput conv2d_im2col(const Matrix& input, const Matrix& weights,
-                           const Conv2dOptions& options) {
+Conv2dOutput detail::conv2d_im2col_with(const Matrix& input, const Matrix& weights,
+                                        const Conv2dOptions& options, ConvolutionMultiply multiply) {
     const auto spatial = validate(input, weights, options);
     const auto pixels = output_pixels(spatial, weights.cols());
     if (pixels == 0) {
@@ -140,7 +140,12 @@ Conv2dOutput conv2d_im2col(const Matrix& input, const Matrix& weights,
             patch += patch_size;
         }
     }
-    return {spatial, matmul_neon(patches, weights)};
+    return {spatial, multiply(patches, weights)};
+}
+
+Conv2dOutput conv2d_im2col(const Matrix& input, const Matrix& weights,
+                           const Conv2dOptions& options) {
+    return detail::conv2d_im2col_with(input, weights, options, matmul_neon);
 }
 
 } // namespace inference

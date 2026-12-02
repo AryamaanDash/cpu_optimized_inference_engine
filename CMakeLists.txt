@@ -47,6 +47,12 @@ target_link_libraries(quantization_tests PRIVATE inference)
 add_test(NAME quantization COMMAND quantization_tests)
 
 option(INFERENCE_BUILD_BENCHMARKS "Build inference benchmarks" OFF)
+option(INFERENCE_BUILD_ACCELERATE_COMPARISON "Build the comparison using macOS 15+ Accelerate" OFF)
+
+if(INFERENCE_BUILD_ACCELERATE_COMPARISON AND
+   (NOT INFERENCE_BUILD_BENCHMARKS OR NOT CMAKE_SYSTEM_NAME STREQUAL "Darwin"))
+  message(FATAL_ERROR "The Accelerate comparison requires macOS and INFERENCE_BUILD_BENCHMARKS=ON")
+endif()
 
 if(INFERENCE_BUILD_BENCHMARKS)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -85,4 +91,21 @@ if(INFERENCE_BUILD_BENCHMARKS)
 
   add_executable(quantization_bench benchmarks/quantization_bench.cpp)
   target_link_libraries(quantization_bench PRIVATE inference benchmark::benchmark_main)
+
+  if(INFERENCE_BUILD_ACCELERATE_COMPARISON)
+    find_library(ACCELERATE_FRAMEWORK Accelerate REQUIRED)
+    add_library(accelerate_workload STATIC benchmarks/accelerate_workload.cpp)
+    target_compile_definitions(accelerate_workload PRIVATE ACCELERATE_NEW_LAPACK)
+    target_include_directories(accelerate_workload PUBLIC benchmarks)
+    target_link_libraries(accelerate_workload PUBLIC inference PRIVATE "${ACCELERATE_FRAMEWORK}")
+
+    add_executable(accelerate_bench benchmarks/accelerate_bench.cpp)
+    target_include_directories(accelerate_bench PRIVATE src)
+    target_link_libraries(accelerate_bench PRIVATE accelerate_workload benchmark::benchmark_main)
+
+    add_executable(accelerate_accuracy tests/accelerate_accuracy.cpp)
+    target_include_directories(accelerate_accuracy PRIVATE src)
+    target_link_libraries(accelerate_accuracy PRIVATE accelerate_workload)
+    add_test(NAME accelerate_accuracy COMMAND accelerate_accuracy)
+  endif()
 endif()

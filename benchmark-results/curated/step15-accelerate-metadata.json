@@ -1,0 +1,153 @@
+{
+  "git_base": "8a4816557fb8fbb21865a9429b5e88fa53c3a1e3",
+  "source_sha256": {
+    "CMakeLists.txt": "8ce13c4a709a51763508e77be24da7ac2e197202caad938f19c52a32634c6f39",
+    "include/inference/matrix.hpp": "1e1d7346ad4393058207d19283c9673dfcbc17f4ed6a1939207923cb82c155cb",
+    "include/inference/convolution.hpp": "9cb13f795d3ab0fc50149e3e080002ec8c19f30c6157d9fef80e6c48858edf5b",
+    "src/matrix.cpp": "63f413b33aab49616f41cee5f66ad6dce6974c136c0def1b25f1ecb3f47189c6",
+    "src/matmul_kernels.hpp": "08f061b6a7e2ef3f61701348669bf5c67788c8daade3f7340599dc0ab6700f2f",
+    "src/matmul_neon.cpp": "bf6e937c66453db9269ccc028bee909acc901f82ef3be1b61d12ed0642a02fa5",
+    "src/convolution.cpp": "71f55dd8e1629977d187892c4ac59888e79cbccfbc9acd42fcf153b34b504cf3",
+    "src/convolution_kernels.hpp": "ed9742b688978a72a1640b188d73a4b6f512a104f9a6ceb35bf9d54270860d9d",
+    "benchmarks/parallel_workload.hpp": "68cdf10da227173cdffadf5c6ae519ad7d91be2b04f3dd5300e1ef89814f0bee",
+    "benchmarks/conv2d_workload.hpp": "b0bf7df3ab7ea7557d823487637bf123201e4d16416e97a5e8e20b4efbd0b266",
+    "benchmarks/accelerate_workload.hpp": "0045eb6afc65b868621f15d56b8987899806a22e4ee6a5006e92aeb96955f475",
+    "benchmarks/accelerate_workload.cpp": "2f6a731163726edd17a26b41ee4e55fcb2d001207d164e85e15771a51b1aed50",
+    "benchmarks/accelerate_bench.cpp": "2b13442a323fe01d4d3dd7d88d86c3c6e4b8f38fe42ac3b746e39adaa05fb413",
+    "tests/accelerate_accuracy.cpp": "e04cad5376f178f809e269b9b6ef12fa7cfa74954ffaa171280d62197f9c94a1",
+    "scripts/summarize_accelerate.py": "6f4b16b22464f490f5a3120c50084715d40193efa6e5ea2a399da048de6034b6"
+  },
+  "benchmark_executable_sha256": "b744d8e89f777f68362bc38e8f4d0d6d5d49c898c1959e62d9cfa36450e768e1",
+  "accuracy_executable_sha256": "982e9d733f80f20bc870d0d03cb77a16dd5675125381c548cd859cd136d8adc5",
+  "architecture": "arm64",
+  "chip": "Apple M3 Pro",
+  "model": "Mac15,6",
+  "chip_verification": "system_profiler SPHardwareDataType",
+  "os": {
+    "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "sdk_version": {
+    "stdout": "26.4",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "compiler": {
+    "stdout": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "benchmark_version": "v1.9.4",
+  "compile_commands": [
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matrix.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matrix.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/matmul_neon.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/matmul_neon.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/inference.dir/src/convolution.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src/convolution.cpp",
+    "/usr/bin/c++ -DACCELERATE_NEW_LAPACK -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -F/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/accelerate_workload.dir/benchmarks/accelerate_workload.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks/accelerate_workload.cpp",
+    "/usr/bin/c++ -DBENCHMARK_STATIC_DEFINE -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/build/benchmark-release/_deps/googlebenchmark-src/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/accelerate_bench.dir/benchmarks/accelerate_bench.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks/accelerate_bench.cpp",
+    "/usr/bin/c++  -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/src -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/benchmarks -I/Users/aryamaandash/GitHub/cpu_optimized_inference_engine/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -o CMakeFiles/accelerate_accuracy.dir/tests/accelerate_accuracy.cpp.o -c /Users/aryamaandash/GitHub/cpu_optimized_inference_engine/tests/accelerate_accuracy.cpp"
+  ],
+  "linked_libraries": {
+    "stdout": "build/step15-release/accelerate_bench:\n\t/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "cpu_affinity": "Unmanaged",
+  "threads": {
+    "engine": 1,
+    "accelerate": "BLASSetThreading(BLAS_THREADING_SINGLE_THREADED), read back on calling thread",
+    "benchmark_driver": 1
+  },
+  "timing": "Wall time is primary; cpu_time measures process CPU.",
+  "repetitions": 7,
+  "captures": [
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step15-release/accelerate_bench",
+        "--benchmark_min_time=0.12s",
+        "--benchmark_min_warmup_time=0.15",
+        "--benchmark_repetitions=7",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step15-accelerate-a.json"
+      ],
+      "started_utc": "2026-12-01T23:36:45.399104+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        4.072265625,
+        4.404296875,
+        4.146484375
+      ],
+      "finished_utc": "2026-12-01T23:37:23.792100+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        3.7314453125,
+        4.2861328125,
+        4.115234375
+      ],
+      "file": "step15-accelerate-a.json",
+      "sha256": "ec9bed694077126deb7268c2119bb08a53af6bf26e1e44b7ca429707c76f4610",
+      "samples": 168
+    },
+    {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "build/step15-release/accelerate_bench",
+        "--benchmark_min_time=0.12s",
+        "--benchmark_min_warmup_time=0.15",
+        "--benchmark_repetitions=7",
+        "--benchmark_enable_random_interleaving=true",
+        "--benchmark_report_aggregates_only=false",
+        "--benchmark_display_aggregates_only=false",
+        "--benchmark_counters_tabular=true",
+        "--benchmark_out_format=json",
+        "--benchmark_out=benchmark-results/curated/step15-accelerate-b.json"
+      ],
+      "started_utc": "2026-12-01T23:37:23.799319+00:00",
+      "power_before": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_before": [
+        3.7314453125,
+        4.2861328125,
+        4.115234375
+      ],
+      "finished_utc": "2026-12-01T23:38:00.642308+00:00",
+      "power_after": {
+        "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=28180579)\t90%; AC attached; not charging present: true",
+        "stderr": "",
+        "exit_code": 0
+      },
+      "load_after": [
+        5.21240234375,
+        4.51025390625,
+        4.19775390625
+      ],
+      "file": "step15-accelerate-b.json",
+      "sha256": "fadbac70a32bc2d2bf6a853f7fc1296922ae2aca035cad0327b7b3646daff1eb",
+      "samples": 168
+    }
+  ],
+  "accuracy": {
+    "file": "step15-accelerate-accuracy.csv",
+    "sha256": "1e9e49406f9c6ffb79488bf6dcfe9003ebda9c0ec547fac72d74c0c3f799951c",
+    "rows": 12,
+    "outputs_per_implementation": 1622591
+  }
+}
